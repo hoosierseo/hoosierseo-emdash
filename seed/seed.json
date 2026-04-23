@@ -1,0 +1,158 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Local-Business-Starter",
+		"description": "Professional starter template for local business websites",
+		"author": "HoosierSEO"
+	},
+
+	"settings": {
+		"title": "[BUSINESS_NAME] | [CITY], [STATE]",
+		"tagline": "Your local expert in [CITY], [STATE]"
+	},
+
+	"collections": [
+		{
+			"slug": "locations",
+			"label": "Locations",
+			"labelSingular": "Location",
+			"supports": ["drafts", "seo"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true },
+				{ "slug": "address", "label": "Street Address", "type": "string" },
+				{ "slug": "city", "label": "City", "type": "string" },
+				{ "slug": "map_embed", "label": "Google Map Embed URL", "type": "string" },
+				{ "slug": "description", "label": "Description", "type": "portableText" },
+				{ "slug": "images", "label": "Location Photos", "type": "image" }
+			]
+		},
+		{
+			"slug": "staff",
+			"label": "Staff",
+			"labelSingular": "Staff Member",
+			"supports": ["drafts", "seo"],
+			"fields": [
+				{ "slug": "name", "label": "Full Name", "type": "string", "required": true },
+				{ "slug": "role", "label": "Job Title", "type": "string" },
+				{ "slug": "headshot", "label": "Headshot", "type": "image" },
+				{ "slug": "bio", "label": "Professional Bio", "type": "portableText" },
+				{ "slug": "credentials", "label": "Credentials/Licenses", "type": "text" },
+				{ "slug": "email", "label": "Contact Email", "type": "string" }
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"supports": ["drafts", "revisions", "seo"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText"
+				}
+			]
+		},
+		{
+			"slug": "services",
+			"label": "Services",
+			"labelSingular": "Service",
+			"supports": ["drafts", "revisions", "seo"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "parent_slug",
+					"label": "Parent Service Slug",
+					"type": "string"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText"
+				}
+			]
+		},
+		{
+			"slug": "articles",
+			"label": "Articles",
+			"labelSingular": "Article",
+			"supports": ["drafts", "revisions", "seo", "article_categories"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "author",
+					"label": "Author",
+					"type": "string"
+				},
+				{
+					"slug": "featured_image",
+					"label": "Featured Image",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText"
+				},
+				{
+					"slug": "excerpt",
+					"label": "Excerpt",
+					"type": "text"
+				},
+				{
+					"slug": "publish_date",
+					"label": "Publish Date",
+					"type": "string"
+				}
+			]
+		}
+	],
+
+	"taxonomies": [
+		{
+			"name": "article_categories",
+			"slug": "article_categories",
+			"label": "Article Categories",
+			"labelSingular": "Category",
+			"hierarchical": true,
+			"collections": ["articles"]
+		}
+	],
+
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{ "type": "custom", "label": "Home", "url": "/" },
+				{ "type": "custom", "label": "About", "url": "/about" },
+				{ "type": "custom", "label": "Contact", "url": "/contact" },
+				{ "type": "custom", "label": "Services", "url": "/services" },
+				{ "type": "custom", "label": "Articles", "url": "/articles" }
+			]
+		}
+	],
+
+	"content": {
+		"pages": [],
+		"services": [],
+		"articles": []
+	}
+}
