@@ -4,39 +4,40 @@ import { Image } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 
 const slug = decodeSlug(Astro.params.slug);
-const term = slug ? await getTerm("tag", slug) : null;
+const term = slug ? await getTerm("article_categories", slug) : null;
 
 if (!term) {
 	return Astro.redirect("/404");
 }
 
-const { entries: posts } = await getEmDashCollection("posts", {
-	where: { tag: term.slug },
+const { entries: articles, cacheHint } = await getEmDashCollection("articles", {
+	where: { article_categories: term.slug },
 	orderBy: { published_at: "desc" },
 });
+Astro.cache.set(cacheHint);
 ---
 
 <Base
-	title={`Posts tagged "${term.label}"`}
-	description={`Posts tagged ${term.label}`}
+	title={`Articles in "${term.label}"`}
+	description={`Articles in ${term.label}`}
 >
-	<h1>Tag: {term.label}</h1>
-	<p>{posts.length} {posts.length === 1 ? "post" : "posts"}</p>
+	<h1>Category: {term.label}</h1>
+	<p>{articles.length} {articles.length === 1 ? "article" : "articles"}</p>
 
 	{
-		posts.length === 0 ? (
-			<p>No posts with this tag yet.</p>
+		articles.length === 0 ? (
+			<p>No articles in this category yet.</p>
 		) : (
 			<ul>
-				{posts.map((post) => (
+				{articles.map((article) => (
 					<li>
-						<a href={`/posts/${post.id}`}>
-							{post.data.featured_image && (
-								<Image image={post.data.featured_image} />
+						<a href={`/articles/${article.id}`}>
+							{article.data.featured_image && (
+								<Image image={article.data.featured_image} />
 							)}
-							<h2>{post.data.title}</h2>
+							<h2>{article.data.title}</h2>
 						</a>
-						{post.data.excerpt && <p>{post.data.excerpt}</p>}
+						{article.data.excerpt && <p>{article.data.excerpt}</p>}
 					</li>
 				))}
 			</ul>

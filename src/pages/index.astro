@@ -4,7 +4,7 @@ import { Image } from "emdash/ui";
 import Base from "../layouts/Base.astro";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
 
-const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
+const { entries: articles, cacheHint } = await getEmDashCollection("articles", {
 	orderBy: { published_at: "desc" },
 });
 const { siteTitle, siteTagline } = resolveStarterSiteIdentity(await getSiteSettings());
@@ -12,28 +12,28 @@ Astro.cache.set(cacheHint);
 ---
 
 <Base title={siteTitle} description={siteTagline}>
-	<h1>Recent Posts</h1>
+	<h1>Recent Articles</h1>
 
 	{
-		posts.length === 0 ? (
+		articles?.length === 0 ? (
 			<p>
-				No posts yet.{" "}
-				<a href="/_emdash/admin/content/posts/new">Create one</a>.
+				No articles yet.{" "}
+				<a href="/_emdash/admin/content/articles/new">Create one</a>.
 			</p>
 		) : (
 			<ul>
-				{posts.map((post) => (
+				{articles.map((article) => (
 					<li>
-						<a href={`/posts/${post.id}`}>
-							{post.data.featured_image && (
-								<Image image={post.data.featured_image} />
+						<a href={`/articles/${article.id}`}>
+							{article.data.featured_image && (
+								<Image image={article.data.featured_image} />
 							)}
-							<h2>{post.data.title}</h2>
+							<h2>{article.data.title}</h2>
 						</a>
-						{post.data.excerpt && <p>{post.data.excerpt}</p>}
-						{post.data.publishedAt && (
-							<time datetime={post.data.publishedAt.toISOString()}>
-								{post.data.publishedAt.toLocaleDateString("en-US", {
+						{article.data.excerpt && <p>{article.data.excerpt}</p>}
+						{article.data.publishedAt && (
+							<time datetime={article.data.publishedAt.toISOString()}>
+								{article.data.publishedAt.toLocaleDateString("en-US", {
 									year: "numeric",
 									month: "long",
 									day: "numeric",

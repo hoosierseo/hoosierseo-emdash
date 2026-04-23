@@ -1,0 +1,49 @@
+---
+import { getEmDashCollection, getEntryTerms } from "emdash";
+import { Image } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+
+const { entries: articles, cacheHint } = await getEmDashCollection("articles", {
+	orderBy: { published_at: "desc" },
+});
+Astro.cache.set(cacheHint);
+
+// Fetch categories for each article
+const articlesWithCategories = await Promise.all(
+	articles.map(async (article) => {
+		const categories = await getEntryTerms("articles", article.data.id, "article_categories");
+		return { article, categories };
+	})
+);
+---
+
+<Base title="All Articles">
+	<h1>Articles</h1>
+
+	{
+		articlesWithCategories.length === 0 ? (
+			<p>No articles yet.</p>
+		) : (
+			<ul>
+				{articlesWithCategories.map(({ article, categories }) => (
+					<li>
+						<a href={`/articles/${article.id}`}>
+							{article.data.featured_image && (
+								<Image image={article.data.featured_image} />
+							)}
+							<h2>{article.data.title}</h2>
+						</a>
+						{article.data.excerpt && <p>{article.data.excerpt}</p>}
+						{categories.length > 0 && (
+							<div>
+								{categories.map((c) => (
+									<a href={`/category/${c.slug}`}>{c.label}</a>
+								))}
+							</div>
+						)}
+					</li>
+				))}
+			</ul>
+		)
+	}
+</Base>
