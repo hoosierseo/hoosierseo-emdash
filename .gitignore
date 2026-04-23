@@ -35,5 +35,6 @@ npm-debug.log*
 # AI
 .claude/
 
-# Misc
+# EmDash
 .wrangler/
+emdash-env.d.ts
